@@ -4,6 +4,8 @@
 
 Share Windows printers over a local network using IPP when native Windows printer sharing is unreliable. The host keeps the physical printer's driver and receives jobs from the clients' IPP queues.
 
+For Windows printer-sharing connection errors such as `0x0000011b` and `0x00000709`, PrintLink offers an alternative IPP path. It does not fix the underlying cause of these codes or guarantee a solution for every case. It does not require manual registry or RPC policy changes to work around them.
+
 ![Vego PrintLink icon](src/Vego.Print.Desktop/Assets/PrintLink.png)
 
 ## How it works
@@ -12,6 +14,26 @@ Share Windows printers over a local network using IPP when native Windows printe
 - Clients discover the host over the LAN or through a manually registered IPv4 address, then install a Windows IPP queue.
 - Word, Excel, browsers and PDF readers can print through the installed queue.
 - A local proxy keeps the queue connected to the host when its address changes and discovery resumes.
+
+## Interface
+
+These views are rendered from the app UI using fictional names, addresses and a sample key.
+
+| Sharing host | Installing client |
+| --- | --- |
+| ![Example host sharing a printer](docs/images/host-exemplo.png) | ![Example client discovering a queue](docs/images/cliente-exemplo.png) |
+
+## Comparison
+
+| Feature | Native Windows (RPC/SMB) | RAW TCP (port 9100) | Vego PrintLink |
+| --- | --- | --- | --- |
+| Print path | Windows sharing | Sends data to a RAW port | IPP queue rendered on the host |
+| Vendor driver on client | Depends on driver and configuration | Usually needed to generate compatible data | Windows IPP driver; physical driver on host |
+| Discovery | Windows features and policies | Depends on device and configuration | UDP discovery or registered IP |
+| Host IP changes | Depends on name resolution and configuration | IP-based port may need updating | Proxy updates after rediscovery |
+| Security | Depends on Windows policies and transport | RAW typically has no encryption | Authenticated control; IPP has no TLS in this version |
+
+PrintLink requires the app on the PCs and a trusted LAN. The best option depends on the environment. See [Microsoft's Windows 11 print RPC changes](https://learn.microsoft.com/en-us/troubleshoot/windows-client/printing/windows-11-rpc-connection-updates-for-print) and [TCP/IP port monitor documentation](https://learn.microsoft.com/en-us/troubleshoot/windows-server/printing/standard-port-monitor-for-tcpip).
 
 ## Requirements
 

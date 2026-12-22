@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>VegoPrintLink</AssemblyName>
+    <ApplicationIcon>Assets/PrintLink.ico</ApplicationIcon>
+    <Version>1.2.0</Version>
+    <Product>Vego PrintLink</Product>
+    <Company>Vego Solutions</Company>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Vego.Print.Core/Vego.Print.Core.csproj" />
+    <Resource Include="Assets/PrintLink.png" />
+    <Resource Include="Assets/PrintLink.ico" />
+    <EmbeddedResource Include="IppQueueSelection.ps1" LogicalName="Vego.IppQueueSelection.ps1" />
+    <EmbeddedResource Include="InstallIpp.ps1" LogicalName="Vego.InstallIpp.ps1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+.dotnet-home/
+.nuget/
+artifacts/
+design/Vego-PrintLink-*.png
+__pycache__/
+*.pyc

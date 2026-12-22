@@ -1,6 +1,8 @@
 # Vego PrintLink
 
-Compartilhe impressoras Windows pela rede local. O computador host mantém o driver da impressora física e recebe trabalhos enviados pelas filas IPP dos clientes.
+[English (en-US)](README.en-US.md) · [Baixar versão para Windows](https://github.com/vegosolutions/VegoPrintLink/releases/latest)
+
+Compartilhe impressoras Windows pela rede local via IPP, inclusive quando o compartilhamento nativo do Windows apresenta problemas. O computador host mantém o driver da impressora física e recebe trabalhos enviados pelas filas IPP dos clientes.
 
 ![Símbolo Vego PrintLink](src/Vego.Print.Desktop/Assets/PrintLink.png)
 
@@ -12,6 +14,8 @@ Compartilhe impressoras Windows pela rede local. O computador host mantém o dri
 - Um proxy local mantém a fila associada ao host quando seu endereço muda e a descoberta volta a funcionar.
 
 ## Requisitos
+
+Para instalar, baixe `install.exe` na [release mais recente](https://github.com/vegosolutions/VegoPrintLink/releases/latest). O instalador inclui o runtime .NET.
 
 - Windows 10 ou 11 x64, com a fila de impressão local funcionando no host.
 - Aplicativo ativo nos dois PCs e a mesma chave de rede.
